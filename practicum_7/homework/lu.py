@@ -31,11 +31,17 @@ class LuSolver(LinearSystemSolver):
 
     def _decompose(self) -> tuple[NDArrayFloat, NDArrayFloat]:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
+        n = A.shape[0]
+        L = np.eye(n, dtype=self.dtype)
+        U = self.A.copy()
+        
+        for k in range(n - 1):
+            if U[k, k] == 0:
+                raise ValueError("Zero")
+            L[k+1:, k] = U[k+1:, k] / U[k, k]
+            U[k+1:, k:] = np.outer(L[k+1:, k], U[k, k:])
 
-        pass
+        return L, U
 
 
 def get_A_b(a_11: float, b_1: float) -> tuple[NDArrayFloat, NDArrayFloat]:

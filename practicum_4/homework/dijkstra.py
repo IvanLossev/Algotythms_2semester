@@ -1,11 +1,12 @@
 from pathlib import Path
 from typing import Any
 from abc import ABC, abstractmethod
+import heapq
 
 import numpy as np
 import networkx as nx
 
-from practicum_4.dfs import GraphTraversal 
+from dfs_solved import GraphTraversal 
 from src.plotting.graphs import plot_graph
 from src.common import AnyNxGraph
 
@@ -26,11 +27,28 @@ class DijkstraAlgorithm(GraphTraversal):
 
     def run(self, node: Any) -> None:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        #########################
+        d = {n: float('inf') for n in self.G.nodes}
+        d[node] = 0
+        q = [(0, node, [node])]
+        seen = set()
 
-        pass
+        while q:
+            dist_u, u, path_u = heapq.heappop(q)
+            
+            if u in seen:
+                continue
+            
+            seen.add(u)
+            self.previsit(u, path=path_u)
+
+            for v in self.G.neighbors(u):
+                edge = self.G.get_edge_data(u, v)
+                w = edge.get('weight', 1)
+                new_d = dist_u + w
+                
+                if new_d < d[v]:
+                    d[v] = new_d
+                    heapq.heappush(q, (new_d, v, path_u + [v]))
 
 
 if __name__ == "__main__":

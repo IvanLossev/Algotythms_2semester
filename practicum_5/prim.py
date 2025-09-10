@@ -13,9 +13,10 @@ from src.common import AnyNxGraph
 class PrimAlgorithm:
     def __init__(self, G: AnyNxGraph) -> None:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
+        self.G: AnyNxGraph = G
+        self.mst_set: set[Any] = set()
+        self.rest_set: set[Any] = set(G.nodes())
+        self.mst_edges: set[tuple[Any, Any]] = set()
 
         pass
 

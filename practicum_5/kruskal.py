@@ -11,9 +11,9 @@ from src.common import AnyNxGraph
 class DisjointSets:
     def __init__(self) -> None:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
+        self.parents: dict[Any, Any] = {}
+        self.rank: dict[Any, int] = {}
+        
 
         pass
 
@@ -22,22 +22,23 @@ class DisjointSets:
         Creates a set of a single element
         """
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
+        self.parents[v] = v
+        self.rank[v] = 0
 
         pass
 
-    def find(self, v: Any) -> set[Any]:
+    def find(self, v: Any) -> Any:
         """
         Finds the set containing v without using recursion
         """
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
+        if v not in self.parents:
+            raise ValueError(f"Node {v} not in graph")
 
-        pass
+        while self.parents[v] != v:
+            v = self.parents[v]
+
+        return v
 
     def union(self, u: Any, v: Any) -> None:
         """
@@ -45,29 +46,39 @@ class DisjointSets:
         i.e. we hang the smaller tree under the larger one
         """
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
-
-        pass
+        u__root = self.find(u)
+        v__root = self.find(v)
+        
+        if u__root != v__root:
+            u_rank = self.rank(u__root)
+            v_rank = self.rank(v__root)
+            if u_rank > v_rank:
+                self.parents[v__root] = u__root
+            elif v_rank > u_rank:
+                self.parents[u__root] = v__root
+            else:
+                self.parents[u__root] = v__root
+                self.rank[v__root] += 1
         
 
 class KruskalAlgorithm:
     def __init__(self, G: AnyNxGraph) -> None:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
-
-        pass
+        self.G: AnyNxGraph = G
+        self.disjoint_sets: DisjointSets = DisjointSets()
+        self.edges = sorted(G.edges(data=True), key = lambda x: x[2]["weight"])
+        self.mst_edges: set[tuple[Any, Any]] = set()
 
     def run(self) -> set[tuple[Any, Any]]:
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        ##########################
-
-        pass
+        for v in self.G:
+            self.disjoint_sets.make_set(v)
+            
+        for edge in self.edges:
+            u, v, _ = edge
+            if self.disjoint_sets.find(u) != self.disjoint_sets(v):
+                self.disjoint_sets.union(u, v)
+                self.mst_edges.add((u, v))
 
 
 if __name__ == "__main__":
